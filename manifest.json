@@ -1,0 +1,25 @@
+{
+  "name": "Rugby Rumble",
+  "short_name": "Rumble",
+  "description": "Two-player tap battle game — loser drinks!",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "any",
+  "theme_color": "#1a472a",
+  "background_color": "#1a472a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

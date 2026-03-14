@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#1a472a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Rugby Rumble — Two-player tap battle game. Loser drinks!">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Rugby Rumble</title>
+</head>
+<body role="application">
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- WELCOME -->
+  <section id="screen-welcome" class="screen screen-active" aria-label="Welcome">
+    <div class="welcome-content">
+      <div class="rugby-ball-icon" aria-hidden="true"></div>
+      <h1 class="title-main">RUGBY<br>RUMBLE</h1>
+      <p class="subtitle">Two-Player Tap Battle</p>
+      <p class="tap-prompt pulse">Tap anywhere to start</p>
+      <button id="btn-install" class="btn-install" hidden>Add to Home Screen</button>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="screen-setup" class="screen" aria-label="Player Setup">
+    <div class="setup-zone setup-p2" aria-label="Player 2 setup">
+      <label for="input-p2" class="setup-label">Player 2</label>
+      <input id="input-p2" type="text" class="setup-input" placeholder="Enter name" maxlength="12" autocomplete="off">
+    </div>
+    <div class="setup-divider">
+      <span class="divider-vs">VS</span>
+    </div>
+    <div class="setup-zone setup-p1" aria-label="Player 1 setup">
+      <label for="input-p1" class="setup-label">Player 1</label>
+      <input id="input-p1" type="text" class="setup-input" placeholder="Enter name" maxlength="12" autocomplete="off">
+    </div>
+    <div class="setup-options">
+      <div class="option-group">
+        <span class="option-label">Rounds</span>
+        <div class="round-btns">
+          <button class="btn-round" data-rounds="5">5</button>
+          <button class="btn-round active" data-rounds="7">7</button>
+          <button class="btn-round" data-rounds="9">9</button>
+        </div>
+      </div>
+      <div class="option-group">
+        <label class="drink-toggle">
+          <input type="checkbox" id="drink-mode" checked>
+          <span class="toggle-slider"></span>
+          <span class="option-label">Drink Mode</span>
+        </label>
+      </div>
+    </div>
+    <button id="btn-kickoff" class="btn-primary">KICK OFF!</button>
+  </section>
+
+  <!-- SCOREBOARD -->
+  <section id="screen-scoreboard" class="screen" aria-label="Scoreboard">
+    <div class="sb-zone sb-p2">
+      <span class="sb-name" id="sb-name-p2">Player 2</span>
+      <span class="sb-score" id="sb-score-p2">0</span>
+      <button class="btn-ready" id="btn-ready-p2">READY</button>
+    </div>
+    <div class="sb-center">
+      <div class="sb-round" id="sb-round">Round 1 of 7</div>
+      <div class="sb-game-name" id="sb-game-name">Speed Tap</div>
+      <div class="sb-game-desc" id="sb-game-desc">Tap as fast as you can!</div>
+      <button id="btn-mute" class="btn-mute" aria-label="Toggle sound">
+        <span class="mute-icon">&#x1f50a;</span>
+      </button>
+    </div>
+    <div class="sb-zone sb-p1">
+      <span class="sb-name" id="sb-name-p1">Player 1</span>
+      <span class="sb-score" id="sb-score-p1">0</span>
+      <button class="btn-ready" id="btn-ready-p1">READY</button>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section id="screen-countdown" class="screen" aria-label="Countdown">
+    <div class="countdown-number" id="countdown-num" aria-live="assertive">3</div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen" aria-label="Game">
+    <div id="player2-zone" class="player-zone p2-zone" aria-label="Player 2 area"></div>
+    <div class="game-divider" aria-hidden="true"></div>
+    <div id="player1-zone" class="player-zone p1-zone" aria-label="Player 1 area"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="screen" aria-label="Round Result">
+    <div class="result-content">
+      <div class="result-winner" id="result-winner" aria-live="polite">Player 1 wins!</div>
+      <div class="result-drink" id="result-drink" hidden>DRINK!</div>
+      <div class="result-draw" id="result-draw" hidden>DRAW!</div>
+      <p class="result-tap">Tap to continue</p>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-gameover" class="screen" aria-label="Game Over">
+    <div class="gameover-content">
+      <h2 class="go-title">GAME OVER</h2>
+      <div class="go-winner" id="go-winner" aria-live="polite">Player 1 Wins!</div>
+      <div class="go-scores">
+        <div class="go-score"><span id="go-name-p1">P1</span><span id="go-score-p1" class="go-num">0</span></div>
+        <div class="go-vs">—</div>
+        <div class="go-score"><span id="go-name-p2">P2</span><span id="go-score-p2" class="go-num">0</span></div>
+      </div>
+      <div class="go-drink" id="go-drink" hidden>
+        <span id="go-drink-name">Loser</span> DRINKS!
+      </div>
+      <div class="go-alltime" id="go-alltime" hidden></div>
+      <button id="btn-playagain" class="btn-primary">PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="effects.js"></script>
+  <script defer src="mini-games.js"></script>
+  <script defer src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
